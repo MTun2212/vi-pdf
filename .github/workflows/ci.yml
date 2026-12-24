@@ -1,0 +1,31 @@
+name: Vi PDF Windows CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Run automated test suite (headless)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -m pytest -v tests/ -k "not test_built_store_and_portable_binaries_strict"

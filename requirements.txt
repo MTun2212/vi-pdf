@@ -1,0 +1,10 @@
+PyMuPDF>=1.26.0
+PySide6>=6.10.0
+fonttools>=4.55.0
+rapidocr>=3.10.0
+onnxruntime>=1.20.0
+google-genai>=3.8.0
+openpyxl>=3.1.0
+python-docx>=1.1.0
+pillow>=11.0.0
+requests>=2.32.0

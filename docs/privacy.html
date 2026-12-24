@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy / Chính sách Quyền riêng tư — Vi PDF</title>
+  <link rel="icon" type="image/png" href="vi_pdf_icon.png" />
+  <style>
+    body { font-family: "Segoe UI", -apple-system, sans-serif; color: #0f172a; background: #fff; line-height: 1.65; margin: 0; padding: 36px 20px; }
+    main { max-width: 780px; margin: 0 auto; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    h2 { font-size: 20px; margin-top: 28px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    h3 { font-size: 16px; margin-top: 18px; }
+    p, li { color: #334155; font-size: 15px; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13.5px; }
+    a { color: #2563eb; }
+    .meta { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">← Back to Vi PDF Home</a></p>
+    <h1>Privacy Policy / Chính sách Quyền riêng tư — Vi PDF</h1>
+    <p class="meta">Last Updated / Cập nhật lần cuối: December 2026 (v2.4.0)</p>
+
+    <h2>English</h2>
+    <h3>1. Local-First Processing &amp; Zero Telemetry</h3>
+    <p>Vi PDF is a free, open-source Windows desktop application for reading, editing, OCRing, and exporting PDF documents.</p>
+    <ul>
+      <li><strong>No Telemetry or Tracking:</strong> Vi PDF does <strong>not</strong> collect analytics, usage statistics, advertising identifiers, account credentials, or automated crash reports. We operate no backend servers.</li>
+      <li><strong>100% Local Core Features:</strong> Viewing, text editing, font preservation, merging/splitting, inserting images/signatures, printing, offline Vietnamese OCR, and Word/Excel export all run strictly on your device.</li>
+    </ul>
+
+    <h3>2. Optional User-Initiated Network Requests</h3>
+    <ul>
+      <li><strong>Offline OCR Model Download (Optional, One-Time):</strong> In Portable builds without pre-bundled weights, clicking <em>Run OCR</em> downloads public ONNX models (~42 MB) over HTTPS and verifies strict SHA-256 checksums. No document content is uploaded. Microsoft Store MSIX builds bundle these weights locally for 100% offline use.</li>
+      <li><strong>Optional Cloud AI (BYOK):</strong> Only when you enter your own API key (Google Gemini or OpenAI-compatible) and click Send/Rewrite/Vision OCR is the selected text or page image sent directly over HTTPS to your chosen AI provider. Selecting <strong>Offline Ollama</strong> keeps all AI traffic strictly on <code>localhost</code>.</li>
+      <li><strong>Manual Update Check:</strong> Clicking <em>Help → Check for Updates</em> queries GitHub Releases API over HTTPS with no user identifiers.</li>
+    </ul>
+
+    <h3>3. Local Storage &amp; User Control</h3>
+    <p>Settings and caches are stored strictly in your Windows user profile (<code>%LOCALAPPDATA%\PDFStudio\</code>). Optional API keys are encrypted locally using <strong>Windows DPAPI</strong>. You can view and clear all saved local data and API keys anytime via <em>Help → Privacy Policy &amp; Local Data</em>.</p>
+
+    <h2>Tiếng Việt</h2>
+    <h3>1. Xử lý tại chỗ &amp; Không thu thập dữ liệu theo dõi</h3>
+    <p>Vi PDF không thu thập dữ liệu phân tích, quảng cáo hay tự động gửi báo cáo về bất kỳ máy chủ nào. Toàn bộ các tính năng đọc, sửa giữ font, cắt trang đôi, chèn chữ ký, in ấn, OCR Tiếng Việt Offline và xuất Word/Excel đều chạy trực tiếp trên máy tính của bạn.</p>
+
+    <h3>2. Kết nối mạng tùy chọn (Chỉ chạy khi bạn chủ động bấm)</h3>
+    <ul>
+      <li><strong>Tải model OCR (1 lần nếu bản Portable chưa nhúng sẵn):</strong> Tải file ONNX công khai (~42 MB) qua HTTPS có kiểm tra SHA-256, không gửi bất kỳ nội dung PDF nào ra ngoài.</li>
+      <li><strong>Trợ lý AI đám mây (tùy chọn):</strong> Chỉ gửi nội dung khi bạn tự nhập API Key riêng (được mã hóa cục bộ bằng Windows DPAPI) và chủ động gửi câu hỏi; dùng Ollama sẽ chạy Offline 100%.</li>
+      <li><strong>Kiểm tra phiên bản mới:</strong> Chỉ gọi GitHub Releases API khi bạn tự bấm trong menu <em>Trợ giúp</em>.</li>
+    </ul>
+  </main>
+</body>
+</html>

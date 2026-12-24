@@ -1,0 +1,44 @@
+======================================================================
+VI PDF v2.3.0 — THIRD-PARTY OPEN-SOURCE SOFTWARE NOTICES
+======================================================================
+
+Vi PDF is open-source software licensed under the GNU Affero General
+Public License v3.0 (AGPL-3.0 — see LICENSE). It uses the following
+third-party open-source libraries and pretrained models:
+
+----------------------------------------------------------------------
+IMPORTANT COPYLEFT & COMPLIANCE NOTICE (AGPL-3.0 / LGPL-3.0)
+----------------------------------------------------------------------
+1. PyMuPDF (GNU AGPL-3.0 or Artifex Commercial License):
+   This software uses PyMuPDF under the GNU Affero General Public
+   License v3.0 (https://www.gnu.org/licenses/agpl-3.0.en.html).
+   Complete corresponding source code is provided under AGPL-3.0.
+
+2. PySide6 / Qt for Python (GNU LGPL-3.0):
+   This software dynamically links to PySide6 / Qt 6 shared libraries
+   under the GNU Lesser General Public License v3.0
+   (https://www.gnu.org/licenses/lgpl-3.0.en.html). In MSIX and
+   Installer (--onedir) distributions, Qt shared libraries (.dll) are
+   distributed separately to permit user relinking per LGPL-3.0 §4.
+
+----------------------------------------------------------------------
+BUNDLED LIBRARIES & MODELS
+----------------------------------------------------------------------
+
+1. PyMuPDF (v2.3) — GNU AGPL-3.0 | https://github.com/pymupdf/PyMuPDF
+2. PySide6 / Qt for Python (v6.12.1) — GNU LGPL-3.0-only | https://www.qt.io/qt-for-python
+3. RapidOCR (v3.10.1) & PP-OCRv6 Det — Apache-2.0 | https://github.com/RapidAI/RapidOCR
+4. VietOCR (ONNX W8 weights via dzngo/vietocr-models) — MIT | https://github.com/pbcquoc/vietocr
+5. ONNX Runtime (v1.32.0) — MIT | https://github.com/microsoft/onnxruntime
+6. OpenCV Python Headless (v5.1.0.95) — Apache-2.0 | https://github.com/opencv/opencv-python
+7. fontTools (v4.69.1) — MIT | https://github.com/fonttools/fonttools
+8. Google GenAI Python SDK — google-genai (v3.12.0) — Apache-2.0 | https://github.com/googleapis/python-genai
+9. openpyxl (v3.1.5) — MIT | https://foss.heptapod.net/openpyxl/openpyxl
+10. python-docx (v1.2.0) — MIT | https://github.com/python-openxml/python-docx
+11. Pillow (v13.0.0) — MIT-CMU | https://python-pillow.org
+12. Requests (v2.34.2) — Apache-2.0 | https://requests.readthedocs.io
+13. NumPy (v2.5.5) — BSD-3-Clause | https://numpy.org
+14. Shapely (v2.2.0) — BSD-3-Clause | https://github.com/shapely/shapely
+15. pyclipper (v1.4.0) — MIT | https://github.com/fonttools/pyclipper
+16. OmegaConf & PyYAML — BSD-3-Clause / MIT
+======================================================================

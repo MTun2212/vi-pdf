@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vi PDF — Phần mềm Đọc, Sửa PDF Giữ Font, OCR Tiếng Việt Offline & AI</title>
+  <meta name="description" content="Vi PDF — Phần mềm Windows miễn phí, mã nguồn mở, không watermark: sửa chữ PDF giữ nguyên font gốc, OCR Tiếng Việt Offline chuyên sách scan, xuất Word/Excel & Trợ lý AI tùy chọn." />
+  <link rel="icon" type="image/png" href="vi_pdf_icon.png" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #dc2626;
+      --badge-bg: #eff6ff;
+      --badge-txt: #1d4ed8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 19px; }
+    .brand img { width: 32px; height: 32px; border-radius: 7px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--primary); }
+    .lang-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 12px; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--text);
+    }
+    .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+    header.hero { padding: 72px 0 56px; text-align: center; }
+    .pill {
+      display: inline-block; background: var(--badge-bg); color: var(--badge-txt);
+      font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px;
+      margin-bottom: 18px; border: 1px solid #bfdbfe;
+    }
+    h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .hero p.lead { max-width: 680px; margin: 0 auto 30px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      text-decoration: none; transition: all .15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .trust-note { font-size: 13px; color: var(--muted); }
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 28px; text-align: center; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .sec-sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 36px; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    .compare {
+      width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14.5px;
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .compare th, .compare td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+    .compare th { background: var(--surface); font-weight: 600; }
+    .ok { color: #059669; font-weight: 700; }
+    .no { color: #dc2626; font-weight: 600; }
+    footer {
+      padding: 36px 0; border-top: 1px solid var(--border); background: var(--surface);
+      font-size: 13.5px; color: var(--muted);
+    }
+    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--primary); }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="vi"] { display: none; }
+    body.en [data-lang="en"] { display: initial; }
+    body.en .block[data-lang="en"] { display: block; }
+    .block[data-lang="vi"] { display: block; }
+    body.en .block[data-lang="vi"] { display: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="vi_pdf_icon.png" alt="Vi PDF Logo" />
+        <span>Vi PDF</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features"><span data-lang="vi">Tính năng</span><span data-lang="en">Features</span></a>
+        <a href="#compare"><span data-lang="vi">So sánh</span><span data-lang="en">Why Vi PDF</span></a>
+        <a href="privacy.html"><span data-lang="vi">Quyền riêng tư</span><span data-lang="en">Privacy</span></a>
+        <button class="lang-btn" id="btnLang" onclick="toggleLang()">VI / EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="pill">
+        <span data-lang="vi">Miễn phí 100% • Mã nguồn mở AGPL-3.0 • Windows 10/11 x64</span>
+        <span data-lang="en">100% Free • Open-Source AGPL-3.0 • Windows 10/11 x64</span>
+      </span>
+      <h1>
+        <span data-lang="vi">Đọc &amp; Sửa PDF Giữ Font Gốc.<br/>OCR Tiếng Việt Offline Đỉnh Cao.</span>
+        <span data-lang="en">Edit PDFs Keeping Original Fonts.<br/>Offline Vietnamese OCR &amp; Private AI.</span>
+      </h1>
+      <p class="lead">
+        <span data-lang="vi">Không watermark, không bắt đăng nhập, không tải tài liệu mật lên đám mây. Chỉnh sửa trực tiếp cả PDF số lẫn sách scan nghiêng, trang đôi, đóng dấu đỏ ngay trên máy tính của bạn.</span>
+        <span data-lang="en">Zero watermarks, zero pay-to-save traps, zero telemetry. Edit digital PDFs and tilted/2-page scanned books directly on your Windows PC while keeping original fonts intact.</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/MTun2212/vi-pdf/releases/latest">
+          <span data-lang="vi">Tải Vi PDF v2.4.0 (Windows x64)</span>
+          <span data-lang="en">Download Vi PDF v2.4.0 (Windows x64)</span>
+        </a>
+        <a class="btn btn-outline" href="https://github.com/MTun2212/vi-pdf">
+          <span data-lang="vi">Xem Mã nguồn (GitHub)</span>
+          <span data-lang="en">View Source on GitHub</span>
+        </a>
+      </div>
+      <div class="trust-note">
+        <span data-lang="vi">Sạch 100% qua Windows Defender • Zero Telemetry • Hỗ trợ Portable &amp; Microsoft Store MSIX</span>
+        <span data-lang="en">Windows Defender Verified Clean • Zero Telemetry • Portable ZIP &amp; Microsoft Store MSIX Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <h2>
+        <span data-lang="vi">Thiết kế tối giản cho công việc &amp; sách scan thực tế</span>
+        <span data-lang="en">Minimalist Design Built for Real-World PDFs &amp; Scans</span>
+      </h2>
+      <p class="sec-sub">
+        <span data-lang="vi">Mọi tính năng thiết yếu đều miễn phí hoàn toàn, xử lý cục bộ và hỗ trợ chuyển đổi song ngữ Việt – Anh tức thì.</span>
+        <span data-lang="en">Every core feature is completely free, local-first, and supports live Vietnamese &amp; English switching.</span>
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3><span data-lang="vi">Giữ nguyên Font gốc 4 tầng</span><span data-lang="en">4-Tier Original Font Preservation</span></h3>
+          <p class="block" data-lang="vi">Tái sử dụng font nhúng trong PDF hoặc tự khớp chính xác font hệ thống Windows đủ dấu tiếng Việt; giữ nguyên cỡ chữ, đậm/nghiêng, màu sắc và đường chân chữ.</p>
+          <p class="block" data-lang="en">Reuses embedded PDF fonts or matches exact Windows system fonts with full Vietnamese Unicode coverage—preserving size, weight, color, and baseline.</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="vi">OCR Tiếng Việt Offline chuyên sách scan</span><span data-lang="en">Offline Vietnamese OCR for Tough Scans</span></h3>
+          <p class="block" data-lang="vi">RapidOCR + VietOCR W8 ONNX (233 ký tự có dấu) chạy 100% trên CPU: tự cân bằng sáng giấy ố/bóng gáy, nắn phối cảnh 4 điểm cho trang chụp nghiêng, đọc đúng thứ tự trang đôi và khử dấu đỏ.</p>
+          <p class="block" data-lang="en">RapidOCR + VietOCR W8 ONNX runs 100% locally on CPU: adaptive shadow/yellow-paper flattening, 4-point perspective line rectification, 2-page spread reading order, and red-stamp filtering.</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="vi">Sửa chữ trực tiếp trên ảnh Scan</span><span data-lang="en">Direct Inline Scan-to-Editable</span></h3>
+          <p class="block" data-lang="vi">Nhấp thẳng vào dòng chữ trên ảnh scan sau OCR để sửa hoặc xóa: tự hút màu giấy nền, màu mực và tự xoay khớp góc nghiêng của trang sách chụp.</p>
+          <p class="block" data-lang="en">Click scanned text directly after OCR to edit or delete: automatically matches paper background, ink color, full justified width, and exact page tilt angle.</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="vi">Tổ chức trang, Chữ ký &amp; In ấn</span><span data-lang="en">Pages, PNG Signatures &amp; Print</span></h3>
+          <p class="block" data-lang="vi">Bôi đen copy chữ khi đọc (Ctrl+C), In trực tiếp (Ctrl+P), Ghép/Tách PDF, Cắt trang đôi sách scan thành 2 trang đơn và chèn ảnh/chữ ký PNG trong suốt.</p>
+          <p class="block" data-lang="en">Select &amp; copy text in Read mode (Ctrl+C), direct printing (Ctrl+P), Merge/Split PDFs, one-click Split 2-Page Book Spreads, and transparent PNG signature insertion.</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="vi">Xuất Word (.docx/.doc) &amp; Excel (.xlsx)</span><span data-lang="en">Export to Word &amp; Excel</span></h3>
+          <p class="block" data-lang="vi">Chuyển PDF số hoặc PDF scan thành file Word giữ đúng bố cục trang đôi &amp; đoạn văn; trích xuất bảng biểu sang Excel định dạng gọn đẹp, chuẩn tiếng Việt.</p>
+          <p class="block" data-lang="en">Convert digital or scanned PDFs into structured Word documents with natural reading order, and extract tables into formatted Excel workbooks or UTF-8 CSV.</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="vi">Trợ lý AI tùy chọn &amp; Bảo mật DPAPI</span><span data-lang="en">Optional AI Assistant &amp; Zero Telemetry</span></h3>
+          <p class="block" data-lang="vi">Hỗ trợ Google Gemini, OpenAI-Compatible hoặc Ollama Offline 100%. Hỏi đáp kèm trích dẫn nhảy trang [Trang X], tóm tắt, rà soát rủi ro và AI sửa nhanh giữ nguyên font.</p>
+          <p class="block" data-lang="en">Bring your own Google Gemini / OpenAI key (DPAPI-encrypted locally) or run 100% private Offline Ollama for document Q&amp;A with page citations and inline font-preserving rewrite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="container">
+      <h2><span data-lang="vi">Vì sao chọn Vi PDF?</span><span data-lang="en">Why Vi PDF?</span></h2>
+      <p class="sec-sub">
+        <span data-lang="vi">Minh bạch, tôn trọng quyền riêng tư và giải quyết trọn vẹn bài toán tiếng Việt.</span>
+        <span data-lang="en">Honest free software built for privacy and real Vietnamese/multilingual documents.</span>
+      </p>
+      <table class="compare">
+        <thead>
+          <tr>
+            <th><span data-lang="vi">Tiêu chí</span><span data-lang="en">Feature</span></th>
+            <th>Vi PDF</th>
+            <th><span data-lang="vi">App "Free PDF" thường gặp</span><span data-lang="en">Typical "Free" Store Apps</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span data-lang="vi">Lưu file không dính Watermark / không bắt trả tiền</span><span data-lang="en">Save edited PDF with zero watermark / no paywall</span></td>
+            <td class="ok">✓ 100% Free</td>
+            <td class="no">✗ Pay-to-Save / Watermark</td>
+          </tr>
+          <tr>
+            <td><span data-lang="vi">OCR Tiếng Việt Offline (dấu kép, trang đôi, nghiêng, dấu đỏ)</span><span data-lang="en">Offline Vietnamese OCR (spreads, skew, red stamps)</span></td>
+            <td class="ok">✓ Free CPU ONNX</td>
+            <td class="no">✗ Pro Subscription</td>
+          </tr>
+          <tr>
+            <td><span data-lang="vi">Quyền riêng tư (Xử lý tại chỗ, Zero Telemetry)</span><span data-lang="en">Privacy (Local-First, Zero Telemetry)</span></td>
+            <td class="ok">✓ Open-Source AGPL-3.0</td>
+            <td class="no">✗ Cloud Upload / Ads</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>© 2026 Vi PDF Contributors — GNU AGPL-3.0</div>
+      <div class="foot-links">
+        <a href="privacy.html"><span data-lang="vi">Chính sách Quyền riêng tư</span><span data-lang="en">Privacy Policy</span></a>
+        <a href="https://github.com/MTun2212/vi-pdf">GitHub</a>
+        <a href="https://github.com/MTun2212/vi-pdf/issues"><span data-lang="vi">Báo lỗi / Góp ý</span><span data-lang="en">Issues</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleLang() {
+      document.body.classList.toggle("en");
+      document.documentElement.lang = document.body.classList.contains("en") ? "en" : "vi";
+    }
+  </script>
+</body>
+</html>

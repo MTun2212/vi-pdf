@@ -1,0 +1,33 @@
+# UTF-8
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(2, 4, 0, 0),
+    prodvers=(2, 4, 0, 0),
+    mask=0x3F,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0),
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          "040904B0",
+          [
+            StringStruct("CompanyName", "Vi PDF Contributors"),
+            StringStruct("FileDescription", "Vi PDF - Minimalist Bilingual PDF Editor, Vietnamese OCR & AI"),
+            StringStruct("FileVersion", "2.4.0.0"),
+            StringStruct("InternalName", "Vi_PDF"),
+            StringStruct("LegalCopyright", "Copyright (c) 2026 Vi PDF Contributors. Licensed under GNU AGPL-3.0."),
+            StringStruct("OriginalFilename", "Vi_PDF.exe"),
+            StringStruct("ProductName", "Vi PDF"),
+            StringStruct("ProductVersion", "2.4.0.0"),
+          ],
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct("Translation", [1033, 1200])]),
+  ],
+)
