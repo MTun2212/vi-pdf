@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vi PDF — Phần mềm Đọc, Sửa PDF Giữ Font, OCR Tiếng Việt Offline & AI</title>
-  <meta name="description" content="Vi PDF — Phần mềm Windows miễn phí, mã nguồn mở, không watermark: sửa chữ PDF giữ nguyên font gốc, OCR Tiếng Việt Offline chuyên sách scan, xuất Word/Excel & Trợ lý AI tùy chọn." />
+  <meta name="description" content="Vi PDF v2.4.0 — Phần mềm Windows miễn phí, mã nguồn mở AGPL-3.0, không watermark: sửa chữ PDF giữ nguyên font gốc, giải mã VNI/TCVN3/Mac-VNI, OCR Tiếng Việt Offline chuyên sách scan, xuất Word/Excel & Trợ lý AI tùy chọn." />
   <link rel="icon" type="image/png" href="vi_pdf_icon.png" />
   <style>
     :root {
@@ -15,7 +15,7 @@
       --muted: #475569;
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
-      --accent: #dc2626;
+      --success: #059669;
       --badge-bg: #eff6ff;
       --badge-txt: #1d4ed8;
     }
@@ -27,10 +27,10 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
     nav {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -48,29 +48,52 @@
       padding: 6px 12px; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--text);
     }
     .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
-    header.hero { padding: 72px 0 56px; text-align: center; }
+    header.hero { padding: 64px 0 48px; text-align: center; }
     .pill {
       display: inline-block; background: var(--badge-bg); color: var(--badge-txt);
       font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px;
       margin-bottom: 18px; border: 1px solid #bfdbfe;
     }
-    h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
-    .hero p.lead { max-width: 680px; margin: 0 auto 30px; color: var(--muted); font-size: 17px; }
+    h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero p.lead { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
     .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
       text-decoration: none; transition: all .15s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,0.25); }
     .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: #1e293b; transform: translateY(-1px); }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
     .trust-note { font-size: 13px; color: var(--muted); }
-    section { padding: 56px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 28px; text-align: center; margin-bottom: 12px; letter-spacing: -0.01em; }
-    .sec-sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 36px; font-size: 15px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    section { padding: 52px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 28px; text-align: center; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .sec-sub { text-align: center; color: var(--muted); max-width: 660px; margin: 0 auto 30px; font-size: 15px; }
+
+    /* Interactive Screenshot Showcase */
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; transition: all .15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .shot-frame {
+      max-width: 960px; margin: 0 auto; background: #0f172a;
+      border-radius: 14px; padding: 10px; border: 1px solid var(--border);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+    }
+    .shot-frame img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .shot-caption {
+      text-align: center; font-size: 14px; color: var(--muted);
+      margin-top: 14px; min-height: 24px;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       padding: 22px;
@@ -83,7 +106,7 @@
     }
     .compare th, .compare td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: left; }
     .compare th { background: var(--surface); font-weight: 600; }
-    .ok { color: #059669; font-weight: 700; }
+    .ok { color: var(--success); font-weight: 700; }
     .no { color: #dc2626; font-weight: 600; }
     footer {
       padding: 36px 0; border-top: 1px solid var(--border); background: var(--surface);
@@ -109,6 +132,7 @@
         <span>Vi PDF</span>
       </a>
       <div class="nav-links">
+        <a href="#screenshots"><span data-lang="vi">Giao diện</span><span data-lang="en">Screenshots</span></a>
         <a href="#features"><span data-lang="vi">Tính năng</span><span data-lang="en">Features</span></a>
         <a href="#compare"><span data-lang="vi">So sánh</span><span data-lang="en">Why Vi PDF</span></a>
         <a href="privacy.html"><span data-lang="vi">Quyền riêng tư</span><span data-lang="en">Privacy</span></a>
@@ -120,54 +144,93 @@
   <header class="hero">
     <div class="container">
       <span class="pill">
-        <span data-lang="vi">Miễn phí 100% • Mã nguồn mở AGPL-3.0 • Windows 10/11 x64</span>
-        <span data-lang="en">100% Free • Open-Source AGPL-3.0 • Windows 10/11 x64</span>
+        <span data-lang="vi">Vi PDF v2.4.0 • Miễn phí 100% • Mã nguồn mở AGPL-3.0 • Windows 10/11 x64</span>
+        <span data-lang="en">Vi PDF v2.4.0 • 100% Free • Open-Source AGPL-3.0 • Windows 10/11 x64</span>
       </span>
       <h1>
         <span data-lang="vi">Đọc &amp; Sửa PDF Giữ Font Gốc.<br/>OCR Tiếng Việt Offline Đỉnh Cao.</span>
         <span data-lang="en">Edit PDFs Keeping Original Fonts.<br/>Offline Vietnamese OCR &amp; Private AI.</span>
       </h1>
       <p class="lead">
-        <span data-lang="vi">Không watermark, không bắt đăng nhập, không tải tài liệu mật lên đám mây. Chỉnh sửa trực tiếp cả PDF số lẫn sách scan nghiêng, trang đôi, đóng dấu đỏ ngay trên máy tính của bạn.</span>
-        <span data-lang="en">Zero watermarks, zero pay-to-save traps, zero telemetry. Edit digital PDFs and tilted/2-page scanned books directly on your Windows PC while keeping original fonts intact.</span>
+        <span data-lang="vi">Không watermark, không bắt đăng nhập, không tải tài liệu mật lên đám mây. Sửa trực tiếp cả PDF số, sách font VNI/TCVN3 cũ lẫn sách scan nghiêng, trang đôi, đóng dấu đỏ ngay trên máy tính Windows của bạn.</span>
+        <span data-lang="en">Zero watermarks, zero pay-to-save traps, zero telemetry. Edit digital PDFs, legacy Vietnamese fonts, and tilted 2-page scanned books directly on your Windows PC while keeping original fonts intact.</span>
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/MTun2212/vi-pdf/releases/latest">
-          <span data-lang="vi">Tải Vi PDF v2.4.0 (Windows x64)</span>
-          <span data-lang="en">Download Vi PDF v2.4.0 (Windows x64)</span>
+        <a class="btn btn-primary" href="https://github.com/MTun2212/vi-pdf/releases/latest/download/Vi_PDF_v2.4.0_Setup_x64.exe">
+          <span data-lang="vi">Tải Bộ Cài Đặt v2.4.0 (Setup.exe)</span>
+          <span data-lang="en">Download Installer v2.4.0 (Setup.exe)</span>
+        </a>
+        <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9N16QKTGQFTT">
+          <span data-lang="vi">Microsoft Store</span>
+          <span data-lang="en">Microsoft Store</span>
+        </a>
+        <a class="btn btn-outline" href="https://github.com/MTun2212/vi-pdf/releases/latest/download/Vi_PDF_v2.4.0_Windows_x64.zip">
+          <span data-lang="vi">Bản Portable (.zip)</span>
+          <span data-lang="en">Portable (.zip)</span>
         </a>
         <a class="btn btn-outline" href="https://github.com/MTun2212/vi-pdf">
-          <span data-lang="vi">Xem Mã nguồn (GitHub)</span>
-          <span data-lang="en">View Source on GitHub</span>
+          <span data-lang="vi">Mã nguồn GitHub</span>
+          <span data-lang="en">GitHub Source</span>
         </a>
       </div>
       <div class="trust-note">
-        <span data-lang="vi">Sạch 100% qua Windows Defender • Zero Telemetry • Hỗ trợ Portable &amp; Microsoft Store MSIX</span>
-        <span data-lang="en">Windows Defender Verified Clean • Zero Telemetry • Portable ZIP &amp; Microsoft Store MSIX Ready</span>
+        <span data-lang="vi">Windows Defender 0 mối đe dọa • Kiểm chứng 386 PDF / 75.233 trang • Zero Telemetry • Nhúng sẵn OCR Offline trong Setup &amp; Store</span>
+        <span data-lang="en">Windows Defender Verified Clean • Stress-Tested on 386 PDFs / 75,233 Pages • Zero Telemetry • Pre-Bundled Offline OCR</span>
       </div>
     </div>
   </header>
 
+  <section id="screenshots" style="background: var(--surface);">
+    <div class="container">
+      <h2>
+        <span data-lang="vi">Giao diện tối giản thực tế</span>
+        <span data-lang="en">Clean, Minimalist Interface</span>
+      </h2>
+      <p class="sec-sub">
+        <span data-lang="vi">Chuyển đổi tức thì Sáng / Tối và Song ngữ Việt – Anh (VI / EN), tập trung trọn vẹn vào tài liệu.</span>
+        <span data-lang="en">Switch instantly between Light / Dark mode and Vietnamese / English UI with zero clutter.</span>
+      </p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showShot(0, this)">
+          <span data-lang="vi">Sửa chữ giữ Font gốc</span><span data-lang="en">Font-Preserving Edit</span>
+        </button>
+        <button class="tab-btn" onclick="showShot(1, this)">
+          <span data-lang="vi">OCR Sách Scan (Dark)</span><span data-lang="en">Scanned Book OCR (Dark)</span>
+        </button>
+        <button class="tab-btn" onclick="showShot(2, this)">
+          <span data-lang="vi">Trợ lý AI tùy chọn</span><span data-lang="en">Optional AI Assistant</span>
+        </button>
+        <button class="tab-btn" onclick="showShot(3, this)">
+          <span data-lang="vi">Màn hình khởi đầu</span><span data-lang="en">Minimalist Welcome</span>
+        </button>
+      </div>
+      <div class="shot-frame">
+        <img id="shotImg" src="screenshots/01_vipdf_light_vi_font_edit.png" alt="Vi PDF Screenshot" />
+      </div>
+      <p id="shotCap" class="shot-caption"></p>
+    </div>
+  </section>
+
   <section id="features">
     <div class="container">
       <h2>
-        <span data-lang="vi">Thiết kế tối giản cho công việc &amp; sách scan thực tế</span>
-        <span data-lang="en">Minimalist Design Built for Real-World PDFs &amp; Scans</span>
+        <span data-lang="vi">Giải quyết trọn vẹn bài toán PDF &amp; sách scan thực tế</span>
+        <span data-lang="en">Built for Real-World PDFs &amp; Tough Vietnamese Scans</span>
       </h2>
       <p class="sec-sub">
-        <span data-lang="vi">Mọi tính năng thiết yếu đều miễn phí hoàn toàn, xử lý cục bộ và hỗ trợ chuyển đổi song ngữ Việt – Anh tức thì.</span>
-        <span data-lang="en">Every core feature is completely free, local-first, and supports live Vietnamese &amp; English switching.</span>
+        <span data-lang="vi">Mọi tính năng thiết yếu đều miễn phí hoàn toàn, chạy cục bộ siêu tốc và đã kiểm định trên hàng trăm đầu sách thực tế.</span>
+        <span data-lang="en">Every core capability is 100% free, local-first, and battle-tested across hundreds of complex real-world documents.</span>
       </p>
       <div class="grid">
         <div class="card">
-          <h3><span data-lang="vi">Giữ nguyên Font gốc 4 tầng</span><span data-lang="en">4-Tier Original Font Preservation</span></h3>
-          <p class="block" data-lang="vi">Tái sử dụng font nhúng trong PDF hoặc tự khớp chính xác font hệ thống Windows đủ dấu tiếng Việt; giữ nguyên cỡ chữ, đậm/nghiêng, màu sắc và đường chân chữ.</p>
-          <p class="block" data-lang="en">Reuses embedded PDF fonts or matches exact Windows system fonts with full Vietnamese Unicode coverage—preserving size, weight, color, and baseline.</p>
+          <h3><span data-lang="vi">Giữ nguyên Font gốc 4 tầng &amp; VNI/TCVN3</span><span data-lang="en">4-Tier Font Preservation &amp; Legacy VN</span></h3>
+          <p class="block" data-lang="vi">Tái sử dụng font nhúng hoặc khớp font Windows đủ dấu tiếng Việt; giữ chuẩn cỡ chữ, màu sắc, góc xoay 90°/180°/270° và tự động giải mã font VNI-Windows, Mac-VNI (AVn*), TCVN3 đời cũ.</p>
+          <p class="block" data-lang="en">Reuses embedded PDF fonts or matches exact Windows fonts with full diacritics; normalizes rotated/CropBox pages and automatically decodes legacy VNI, Mac-VNI (AVn*), and TCVN3 books.</p>
         </div>
         <div class="card">
           <h3><span data-lang="vi">OCR Tiếng Việt Offline chuyên sách scan</span><span data-lang="en">Offline Vietnamese OCR for Tough Scans</span></h3>
-          <p class="block" data-lang="vi">RapidOCR + VietOCR W8 ONNX (233 ký tự có dấu) chạy 100% trên CPU: tự cân bằng sáng giấy ố/bóng gáy, nắn phối cảnh 4 điểm cho trang chụp nghiêng, đọc đúng thứ tự trang đôi và khử dấu đỏ.</p>
-          <p class="block" data-lang="en">RapidOCR + VietOCR W8 ONNX runs 100% locally on CPU: adaptive shadow/yellow-paper flattening, 4-point perspective line rectification, 2-page spread reading order, and red-stamp filtering.</p>
+          <p class="block" data-lang="vi">RapidOCR + VietOCR W8 ONNX (233 ký tự có dấu) chạy 100% trên CPU: tự xoay thẳng trang ngang, cân bằng sáng giấy ố/bóng gáy, nắn phẳng dòng nghiêng, đọc đúng thứ tự trang đôi và khử dấu đỏ.</p>
+          <p class="block" data-lang="en">RapidOCR + VietOCR W8 ONNX runs 100% locally on CPU: auto-orientation, yellowed-paper flattening, 4-point tilted-line rectification, 2-page spread reading order, and red-stamp filtering.</p>
         </div>
         <div class="card">
           <h3><span data-lang="vi">Sửa chữ trực tiếp trên ảnh Scan</span><span data-lang="en">Direct Inline Scan-to-Editable</span></h3>
@@ -175,19 +238,19 @@
           <p class="block" data-lang="en">Click scanned text directly after OCR to edit or delete: automatically matches paper background, ink color, full justified width, and exact page tilt angle.</p>
         </div>
         <div class="card">
-          <h3><span data-lang="vi">Tổ chức trang, Chữ ký &amp; In ấn</span><span data-lang="en">Pages, PNG Signatures &amp; Print</span></h3>
-          <p class="block" data-lang="vi">Bôi đen copy chữ khi đọc (Ctrl+C), In trực tiếp (Ctrl+P), Ghép/Tách PDF, Cắt trang đôi sách scan thành 2 trang đơn và chèn ảnh/chữ ký PNG trong suốt.</p>
-          <p class="block" data-lang="en">Select &amp; copy text in Read mode (Ctrl+C), direct printing (Ctrl+P), Merge/Split PDFs, one-click Split 2-Page Book Spreads, and transparent PNG signature insertion.</p>
+          <h3><span data-lang="vi">Siêu tốc file 300 MB &amp; Cứu hộ PDF hỏng</span><span data-lang="en">300 MB Giant Books &amp; Auto-Recovery</span></h3>
+          <p class="block" data-lang="vi">Hoàn tác cấp trang (tiết kiệm ~100× RAM), tìm kiếm nhanh ~500× trên sách >1.300 trang, phóng đại tới 1000% cho trang khổ nhỏ và tự phục hồi PDF bị hỏng header 0 trang.</p>
+          <p class="block" data-lang="en">Page-level delta undo (~100x less RAM on 300 MB PDFs), ~500x faster search across 1,300+ pages, 1000% zoom for micro-pages, and automatic rescue of corrupted 0-page PDF headers.</p>
         </div>
         <div class="card">
-          <h3><span data-lang="vi">Xuất Word (.docx/.doc) &amp; Excel (.xlsx)</span><span data-lang="en">Export to Word &amp; Excel</span></h3>
-          <p class="block" data-lang="vi">Chuyển PDF số hoặc PDF scan thành file Word giữ đúng bố cục trang đôi &amp; đoạn văn; trích xuất bảng biểu sang Excel định dạng gọn đẹp, chuẩn tiếng Việt.</p>
-          <p class="block" data-lang="en">Convert digital or scanned PDFs into structured Word documents with natural reading order, and extract tables into formatted Excel workbooks or UTF-8 CSV.</p>
+          <h3><span data-lang="vi">Đủ công cụ văn phòng &amp; Word / Excel</span><span data-lang="en">Office Toolkit &amp; Word / Excel Export</span></h3>
+          <p class="block" data-lang="vi">Bôi đen copy (Ctrl+C), In (Ctrl+P), Xoay trang hàng loạt, Ghép/Tách PDF, Cắt trang đôi sách scan thành 2 trang đơn, Chèn chữ ký PNG trong suốt và xuất Word (.docx/.doc) &amp; Excel (.xlsx).</p>
+          <p class="block" data-lang="en">Read-mode text copy (Ctrl+C), Print (Ctrl+P), Batch Rotate, Merge/Split, one-click Split 2-Page Book Spreads, transparent PNG signatures, and structured Word &amp; Excel export.</p>
         </div>
         <div class="card">
-          <h3><span data-lang="vi">Trợ lý AI tùy chọn &amp; Bảo mật DPAPI</span><span data-lang="en">Optional AI Assistant &amp; Zero Telemetry</span></h3>
-          <p class="block" data-lang="vi">Hỗ trợ Google Gemini, OpenAI-Compatible hoặc Ollama Offline 100%. Hỏi đáp kèm trích dẫn nhảy trang [Trang X], tóm tắt, rà soát rủi ro và AI sửa nhanh giữ nguyên font.</p>
-          <p class="block" data-lang="en">Bring your own Google Gemini / OpenAI key (DPAPI-encrypted locally) or run 100% private Offline Ollama for document Q&amp;A with page citations and inline font-preserving rewrite.</p>
+          <h3><span data-lang="vi">Trợ lý AI tùy chọn &amp; Bảo mật DPAPI</span><span data-lang="en">Optional Private AI &amp; Ollama Offline</span></h3>
+          <p class="block" data-lang="vi">Hỗ trợ Ollama Offline 100% hoặc tự gắn API Key riêng (Google Gemini với tự động fallback, OpenAI-Compatible; mã hóa DPAPI cục bộ) để hỏi đáp trích dẫn [Trang X], Vision OCR chữ viết tay &amp; sửa nhanh giữ font.</p>
+          <p class="block" data-lang="en">Run 100% local Offline Ollama or bring your own Gemini/OpenAI key (DPAPI-encrypted locally) for cited [Page X] Q&amp;A, handwritten/stamped Vision AI OCR, and font-preserving inline rewrite.</p>
         </div>
       </div>
     </div>
@@ -220,6 +283,11 @@
             <td class="no">✗ Pro Subscription</td>
           </tr>
           <tr>
+            <td><span data-lang="vi">Giải mã font Việt cổ (VNI, Mac-VNI AVn*, TCVN3) &amp; cứu PDF hỏng</span><span data-lang="en">Legacy VN Font Decoding (VNI/Mac-VNI/TCVN3) &amp; Repair</span></td>
+            <td class="ok">✓ Built-in Automatic</td>
+            <td class="no">✗ Garbled Text / Crash</td>
+          </tr>
+          <tr>
             <td><span data-lang="vi">Quyền riêng tư (Xử lý tại chỗ, Zero Telemetry)</span><span data-lang="en">Privacy (Local-First, Zero Telemetry)</span></td>
             <td class="ok">✓ Open-Source AGPL-3.0</td>
             <td class="no">✗ Cloud Upload / Ads</td>
@@ -231,9 +299,10 @@
 
   <footer>
     <div class="container foot-inner">
-      <div>© 2026 Vi PDF Contributors — GNU AGPL-3.0</div>
+      <div>© 2026 Tun's Studio — Vi PDF (GNU AGPL-3.0)</div>
       <div class="foot-links">
         <a href="privacy.html"><span data-lang="vi">Chính sách Quyền riêng tư</span><span data-lang="en">Privacy Policy</span></a>
+        <a href="https://apps.microsoft.com/detail/9N16QKTGQFTT">Microsoft Store</a>
         <a href="https://github.com/MTun2212/vi-pdf">GitHub</a>
         <a href="https://github.com/MTun2212/vi-pdf/issues"><span data-lang="vi">Báo lỗi / Góp ý</span><span data-lang="en">Issues</span></a>
       </div>
@@ -241,10 +310,50 @@
   </footer>
 
   <script>
+    const SHOTS = [
+      {
+        src: "screenshots/01_vipdf_light_vi_font_edit.png",
+        vi: "Chỉnh sửa & viết thêm nội dung trực tiếp trên PDF mà vẫn giữ nguyên font gốc, cỡ chữ và màu mực.",
+        en: "Edit or append PDF text directly while preserving original embedded or system fonts, size, and color."
+      },
+      {
+        src: "screenshots/03_vipdf_dark_vi_scanned_book.png",
+        vi: "Chế độ Tối (Dark Mode): OCR Tiếng Việt Offline chuyên sách scan trang đôi, giấy ố và sửa chữ trực tiếp lên ảnh scan.",
+        en: "Dark Mode: Offline CPU Vietnamese OCR for 2-page yellowed scans with direct inline scan editing."
+      },
+      {
+        src: "screenshots/02_vipdf_light_en_ai_panel.png",
+        vi: "Trợ lý AI tùy chọn (Ollama Offline 100% hoặc tự dùng Gemini/OpenAI API Key) kèm nhãn nhảy trang [Trang X].",
+        en: "Optional AI Assistant (100% Offline Ollama or BYOK Gemini/OpenAI) with clickable [Page X] citations."
+      },
+      {
+        src: "screenshots/04_vipdf_welcome_minimalist.png",
+        vi: "Màn hình khởi đầu gọn gàng: mở nhanh file gần đây, mở file mẫu kiểm thử ngay lập tức.",
+        en: "Minimalist start screen with instant recent files and one-click sample document testing."
+      }
+    ];
+    let activeShot = 0;
+
+    function renderCaption() {
+      const isEn = document.body.classList.contains("en");
+      document.getElementById("shotCap").textContent = isEn ? SHOTS[activeShot].en : SHOTS[activeShot].vi;
+    }
+
+    function showShot(idx, btn) {
+      activeShot = idx;
+      document.getElementById("shotImg").src = SHOTS[idx].src;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderCaption();
+    }
+
     function toggleLang() {
       document.body.classList.toggle("en");
       document.documentElement.lang = document.body.classList.contains("en") ? "en" : "vi";
+      renderCaption();
     }
+
+    renderCaption();
   </script>
 </body>
 </html>

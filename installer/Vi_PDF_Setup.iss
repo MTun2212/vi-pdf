@@ -4,7 +4,7 @@
 
 #define MyAppName "Vi PDF"
 #define MyAppVersion "2.4.0"
-#define MyAppPublisher "Vi PDF Contributors"
+#define MyAppPublisher "Tun's Studio"
 #define MyAppURL "https://github.com/MTun2212/vi-pdf"
 #define MyAppExeName "Vi_PDF.exe"
 
