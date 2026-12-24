@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Microsoft Store MSIX Manifest for Vi PDF v2.4.0 (Windows 10 / 11 x64).
-  BEFORE UPLOADING TO PARTNER CENTER:
-  Replace Identity Name, Publisher, DisplayName, and PublisherDisplayName below
-  with the exact values assigned in Partner Center -> Product Identity.
+  Official Partner Center Identity (Store ID: 9N16QKTGQFTT, Tun's Studio).
 -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
@@ -12,14 +10,14 @@
   IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="ViPDF.ViPDFApp"
-    Publisher="CN=00000000-0000-0000-0000-000000000000"
+    Name="TunsStudio.ViPDF"
+    Publisher="CN=85205427-8857-4A82-A2F9-BEF585C809EE"
     Version="2.4.0.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>Vi PDF</DisplayName>
-    <PublisherDisplayName>Vi PDF Contributors</PublisherDisplayName>
+    <PublisherDisplayName>Tun's Studio</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
